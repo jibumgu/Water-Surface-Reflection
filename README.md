@@ -17,11 +17,11 @@
 
 | # | 프로젝트 | 중심 의미 |
 |---|---|---|
-| 1 | [Signal of Trends](https://jibumgu.github.io/signal-of-trends/) | 과거가 현재에 미치는 영향 |
-| 2 | [Product Colors Archive](https://jibumgu.github.io/Product-Colors-Archive/) | 과거부터 현재까지 이어지는 색의 기록 |
-| 3 | [ID-in-Lines](https://jibumgu.github.io/ID-in-Lines/) | 현재의 내가 미래의 계획을 세우는 방식 |
-| 4 | [Emotion Frequency Signal](https://jibumgu.github.io/Emotion-Frequency-Signal/) | 계획 이후 남는 감정의 주파수 |
-| 5 | **Water Surface Reflection** | 지금까지 보낸 것들이 다시 나에게 미치는 영향 |
+| 1 | [Signal of Trends](https://jibumgu.github.io/signal-of-trends/) | 과거가 현재에 영향을 준다. |
+| 2 | [Product Colors Archive](https://jibumgu.github.io/Product-Colors-Archive/) | 과거가 현재까지 쌓인다. |
+| 3 | [ID-in-Lines](https://jibumgu.github.io/ID-in-Lines/) | 현재가 미래를 만나기 전에 계획을 세운다.|
+| 4 | [Emotion Frequency Signal](https://jibumgu.github.io/Emotion-Frequency-Signal/) | 현재가 미래에게 신호를 보낸다.|
+| 5 | [Water Surface Reflection](https://jibumgu.github.io/Water-Surface-Reflection/)| 지금까지의 내가 나에게 미치는 영향. |
 
 시리즈 1~4에서 흘러온 과거, 기록, 계획, 감정은 이 작품에서 하나의 수면 위 파문으로 합쳐집니다.  
 파문은 사라지지 않고, 경계를 만나고, 변형된 채 돌아오며, 다시 현재의 표면을 흔듭니다.
@@ -278,5 +278,3 @@ http://localhost:8000
 - Touch Events
 
 외부 프레임워크나 렌더링 라이브러리를 사용하지 않고, 브라우저 기본 기능만으로 구현했습니다.
-
----s
