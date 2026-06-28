@@ -232,6 +232,12 @@ canvas.addEventListener('mouseleave', () => {
 
 // Touch
 let touchCharging = false, touchChargeStart = 0, touchChargePx = 0, touchChargePy = 0;
+let lastTouchHoverT = 0, lastTouchHx = -9999, lastTouchHy = -9999;
+
+// Swap hint text on touch devices
+if (window.matchMedia('(hover: none)').matches) {
+  hintEl.innerHTML = 'Hold &amp; release to send<br><span>Longer hold → stronger wave</span>';
+}
 
 canvas.addEventListener('touchstart', e => {
   e.preventDefault();
@@ -241,6 +247,28 @@ canvas.addEventListener('touchstart', e => {
   touchChargeStart = performance.now();
   touchChargePx    = touch.clientX;
   touchChargePy    = touch.clientY;
+  // Mirror charge position so draw loop can render ring
+  chargePx = touch.clientX;
+  chargePy = touch.clientY;
+  chargeStart = touchChargeStart;
+  isCharging = true;
+}, { passive: false });
+
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const touch = e.changedTouches[0];
+  mx = touch.clientX;
+  my = touch.clientY;
+  // Hover shimmer while dragging (not while charging)
+  if (!touchCharging && inScreen(mx, my)) {
+    const t = performance.now() / 1000;
+    if ((Math.abs(mx - lastTouchHx) > 4 || Math.abs(my - lastTouchHy) > 4) &&
+        t - lastTouchHoverT > 0.18) {
+      hoverSources.push(new Source(mx, my, t, 0.055, 1.0, false));
+      lastTouchHx = mx; lastTouchHy = my;
+      lastTouchHoverT = t;
+    }
+  }
 }, { passive: false });
 
 canvas.addEventListener('touchend', e => {
@@ -251,11 +279,17 @@ canvas.addEventListener('touchend', e => {
   const amp      = 0.6 + progress * 1.4;
   addClick(touchChargePx, touchChargePy, performance.now() / 1000, amp);
   touchCharging = false;
+  isCharging = false;
 
   if (!interacted) {
     interacted = true;
     hintEl.classList.add('fade');
   }
+}, { passive: false });
+
+canvas.addEventListener('touchcancel', e => {
+  touchCharging = false;
+  isCharging = false;
 }, { passive: false });
 
 // ─────────────────────────────────────────────────────────────

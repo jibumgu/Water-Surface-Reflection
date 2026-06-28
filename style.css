@@ -2,31 +2,54 @@
 
 /* ── TV layout constants ─────────────────────────────────── */
 :root {
-  --tv-mt:   52px;   /* margin: viewport top → TV top (larger = more room visible) */
-  --tv-ms:   76px;   /* margin: sides */
-  --tv-mb:  116px;   /* margin: viewport bottom → TV body bottom */
-  --tv-bz:    7px;   /* bezel: top & sides */
-  --tv-bz-b: 14px;   /* bezel: bottom */
+  --tv-mt:   52px;
+  --tv-ms:   76px;
+  --tv-mb:  116px;
+  --tv-bz:    7px;
+  --tv-bz-b: 14px;
 
   --screen-top:    calc(var(--tv-mt)  + var(--tv-bz));
   --screen-side:   calc(var(--tv-ms)  + var(--tv-bz));
   --screen-bottom: calc(var(--tv-mb)  + var(--tv-bz-b));
 }
 
+/* Tablet */
+@media (max-width: 900px) {
+  :root {
+    --tv-mt:   36px;
+    --tv-ms:   32px;
+    --tv-mb:   96px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  :root {
+    --tv-mt:   24px;
+    --tv-ms:    8px;
+    --tv-mb:   72px;
+    --tv-bz:    5px;
+    --tv-bz-b: 10px;
+  }
+}
+
 /* ── Base — warm dark room ───────────────────────────────── */
 body {
-  background: #0d0906;   /* very dark warm brown — like a dimly lit room */
+  background: #0d0906;
   overflow: hidden;
   cursor: none;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
+@media (hover: none) {
+  body { cursor: auto; }
+  #cursor { display: none; }
+}
+
 canvas { display: block; }
 
-/* ── Warm room ambient layers (behind everything) ────────── */
-
-/* 1. Large soft glow centered around the TV — screen warming the room */
+/* ── Warm room ambient layers ────────────────────────────── */
 .tv-room-glow {
   position: fixed;
   inset: 0;
@@ -40,7 +63,6 @@ canvas { display: block; }
   z-index: 2;
 }
 
-/* 2. Corner vignettes — darkness pulls in from the edges */
 .tv-room-vignette {
   position: fixed;
   inset: 0;
@@ -53,7 +75,6 @@ canvas { display: block; }
   z-index: 3;
 }
 
-/* 3. Warm floor — subtle surface line below the stand */
 .tv-floor {
   position: fixed;
   bottom: calc(var(--tv-mb) - 74px);
@@ -72,7 +93,11 @@ canvas { display: block; }
   z-index: 9;
 }
 
-/* ── TV Masks (warm room color, not cold black) ──────────── */
+@media (max-width: 600px) {
+  .tv-floor { width: 260px; bottom: calc(var(--tv-mb) - 46px); }
+}
+
+/* ── TV Masks ────────────────────────────────────────────── */
 .tv-mask {
   position: fixed;
   background: #0d0906;
@@ -98,11 +123,10 @@ canvas { display: block; }
   z-index: 11;
 
   box-shadow:
-    0 28px 80px 12px rgba(0, 0, 0, 0.88),         /* drop shadow */
-    0 0   180px 50px rgba(185, 130, 65, 0.10);     /* warm screen glow on wall */
+    0 28px 80px 12px rgba(0, 0, 0, 0.88),
+    0 0   180px 50px rgba(185, 130, 65, 0.10);
 }
 
-/* Thin bright rim — bezel-to-screen edge */
 .tv-inner-edge {
   position: fixed;
   top:    calc(var(--tv-mt)  + var(--tv-bz)   - 1px);
@@ -181,6 +205,17 @@ canvas { display: block; }
   border-radius: 4px 4px 0 0;
 }
 
+/* Scale down stand on mobile */
+@media (max-width: 900px) {
+  .tv-stand-neck { width: 52px; height: 38px; bottom: calc(var(--tv-mb) - 38px); }
+  .tv-stand-foot { width: 200px; bottom: calc(var(--tv-mb) - 44px); }
+}
+
+@media (max-width: 600px) {
+  .tv-stand-neck { width: 36px; height: 26px; bottom: calc(var(--tv-mb) - 26px); }
+  .tv-stand-foot { width: 140px; height: 6px; bottom: calc(var(--tv-mb) - 30px); }
+}
+
 /* ── Custom cursor ───────────────────────────────────────── */
 #cursor {
   position: fixed;
@@ -198,47 +233,47 @@ canvas { display: block; }
 /* ── UI Text ─────────────────────────────────────────────── */
 .ui-top {
   position: fixed;
-  top:  calc(var(--screen-top) + 16px);
+  top:  calc(var(--screen-top) + 14px);
   left: calc(var(--screen-side) + 14px);
   pointer-events: none;
   z-index: 15;
 }
 .series-label {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.28em;
-  color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.32);
   text-transform: uppercase;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 .project-title {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.40);
   text-transform: uppercase;
 }
 
 .ui-bottom {
   position: fixed;
-  bottom: calc(var(--screen-bottom) + 18px);
+  bottom: calc(var(--screen-bottom) + 16px);
   left:   calc(var(--screen-side)   + 14px);
   pointer-events: none;
   z-index: 15;
 }
 .copy {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.36);
   line-height: 2.1;
   font-weight: 300;
 }
 
 .hint {
   position: fixed;
-  bottom: calc(var(--screen-bottom) + 18px);
+  bottom: calc(var(--screen-bottom) + 16px);
   right:  calc(var(--screen-side)   + 14px);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.40);
   text-transform: uppercase;
   text-align: right;
   line-height: 2;
@@ -246,5 +281,16 @@ canvas { display: block; }
   z-index: 15;
   transition: opacity 1.2s ease;
 }
-.hint span { opacity: 0.5; }
+.hint span { opacity: 0.55; }
 .hint.fade { opacity: 0; }
+
+/* Mobile text adjustments */
+@media (max-width: 600px) {
+  .series-label  { font-size: 9px;  letter-spacing: 0.2em; }
+  .project-title { font-size: 11px; letter-spacing: 0.16em; }
+  .copy          { font-size: 12px; }
+  .hint          { font-size: 9px;  letter-spacing: 0.14em; }
+  .ui-top  { top:  calc(var(--screen-top) + 10px); left: calc(var(--screen-side) + 10px); }
+  .ui-bottom { bottom: calc(var(--screen-bottom) + 12px); left: calc(var(--screen-side) + 10px); }
+  .hint { bottom: calc(var(--screen-bottom) + 12px); right: calc(var(--screen-side) + 10px); }
+}
