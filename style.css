@@ -1,0 +1,250 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── TV layout constants ─────────────────────────────────── */
+:root {
+  --tv-mt:   52px;   /* margin: viewport top → TV top (larger = more room visible) */
+  --tv-ms:   76px;   /* margin: sides */
+  --tv-mb:  116px;   /* margin: viewport bottom → TV body bottom */
+  --tv-bz:    7px;   /* bezel: top & sides */
+  --tv-bz-b: 14px;   /* bezel: bottom */
+
+  --screen-top:    calc(var(--tv-mt)  + var(--tv-bz));
+  --screen-side:   calc(var(--tv-ms)  + var(--tv-bz));
+  --screen-bottom: calc(var(--tv-mb)  + var(--tv-bz-b));
+}
+
+/* ── Base — warm dark room ───────────────────────────────── */
+body {
+  background: #0d0906;   /* very dark warm brown — like a dimly lit room */
+  overflow: hidden;
+  cursor: none;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas { display: block; }
+
+/* ── Warm room ambient layers (behind everything) ────────── */
+
+/* 1. Large soft glow centered around the TV — screen warming the room */
+.tv-room-glow {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 48%,
+    rgba(195, 140, 70, 0.10) 0%,
+    rgba(160, 105, 50, 0.05) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 2. Corner vignettes — darkness pulls in from the edges */
+.tv-room-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 48%,
+    transparent 50%,
+    rgba(5, 3, 2, 0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 3. Warm floor — subtle surface line below the stand */
+.tv-floor {
+  position: fixed;
+  bottom: calc(var(--tv-mb) - 74px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(210, 155, 80, 0.14) 30%,
+    rgba(210, 155, 80, 0.14) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ── TV Masks (warm room color, not cold black) ──────────── */
+.tv-mask {
+  position: fixed;
+  background: #0d0906;
+  pointer-events: none;
+  z-index: 10;
+}
+.tv-mask-top    { top: 0; left: 0; right: 0; height: var(--tv-mt); }
+.tv-mask-left   { top: 0; left: 0; bottom: 0; width: var(--tv-ms); }
+.tv-mask-right  { top: 0; right: 0; bottom: 0; width: var(--tv-ms); }
+.tv-mask-bottom { bottom: 0; left: 0; right: 0; height: var(--tv-mb); }
+
+/* ── TV Bezel ────────────────────────────────────────────── */
+.tv-bezel {
+  position: fixed;
+  top:    var(--tv-mt);
+  left:   var(--tv-ms);
+  right:  var(--tv-ms);
+  bottom: var(--tv-mb);
+  border: var(--tv-bz) solid #0f0f12;
+  border-bottom-width: var(--tv-bz-b);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 11;
+
+  box-shadow:
+    0 28px 80px 12px rgba(0, 0, 0, 0.88),         /* drop shadow */
+    0 0   180px 50px rgba(185, 130, 65, 0.10);     /* warm screen glow on wall */
+}
+
+/* Thin bright rim — bezel-to-screen edge */
+.tv-inner-edge {
+  position: fixed;
+  top:    calc(var(--tv-mt)  + var(--tv-bz)   - 1px);
+  left:   calc(var(--tv-ms)  + var(--tv-bz)   - 1px);
+  right:  calc(var(--tv-ms)  + var(--tv-bz)   - 1px);
+  bottom: calc(var(--tv-mb)  + var(--tv-bz-b) - 1px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* ── Screen glare ────────────────────────────────────────── */
+.tv-glare {
+  position: fixed;
+  top:    var(--screen-top);
+  left:   var(--screen-side);
+  right:  var(--screen-side);
+  bottom: var(--screen-bottom);
+  background:
+    radial-gradient(ellipse 28% 18% at 22% 12%,
+      rgba(255, 255, 255, 0.026) 0%, transparent 100%),
+    radial-gradient(ellipse 55% 35% at 8% 4%,
+      rgba(255, 255, 255, 0.010) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 13;
+}
+
+/* ── Power LED ───────────────────────────────────────────── */
+.tv-led {
+  position: fixed;
+  bottom: calc(var(--tv-mb) - var(--tv-bz-b) / 2 + 1px);
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(40, 160, 255, 0.75);
+  box-shadow: 0 0 5px 1px rgba(40, 160, 255, 0.40);
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* ── TV Stand ────────────────────────────────────────────── */
+.tv-stand-neck {
+  position: fixed;
+  bottom: calc(var(--tv-mb) - 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 52px;
+  background: linear-gradient(160deg, #1a1a1f 0%, #0e0e12 100%);
+  clip-path: polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+  z-index: 9;
+}
+
+.tv-stand-foot {
+  position: fixed;
+  bottom: calc(var(--tv-mb) - 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 8px;
+  background: linear-gradient(to bottom, #1c1c22, #0e0e12);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 9;
+}
+.tv-stand-foot::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8px; right: 8px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px 4px 0 0;
+}
+
+/* ── Custom cursor ───────────────────────────────────────── */
+#cursor {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.2s;
+}
+#cursor.charging { opacity: 0; }
+
+/* ── UI Text ─────────────────────────────────────────────── */
+.ui-top {
+  position: fixed;
+  top:  calc(var(--screen-top) + 16px);
+  left: calc(var(--screen-side) + 14px);
+  pointer-events: none;
+  z-index: 15;
+}
+.series-label {
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.12);
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.project-title {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.18);
+  text-transform: uppercase;
+}
+
+.ui-bottom {
+  position: fixed;
+  bottom: calc(var(--screen-bottom) + 18px);
+  left:   calc(var(--screen-side)   + 14px);
+  pointer-events: none;
+  z-index: 15;
+}
+.copy {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.16);
+  line-height: 2.1;
+  font-weight: 300;
+}
+
+.hint {
+  position: fixed;
+  bottom: calc(var(--screen-bottom) + 18px);
+  right:  calc(var(--screen-side)   + 14px);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.22);
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 2;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 1.2s ease;
+}
+.hint span { opacity: 0.5; }
+.hint.fade { opacity: 0; }

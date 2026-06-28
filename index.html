@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Surface Reflection — Series 05</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+
+  <!-- ── Warm room layers (behind TV) ────────────────────── -->
+  <div class="tv-room-glow"     aria-hidden="true"></div>
+  <div class="tv-room-vignette" aria-hidden="true"></div>
+  <div class="tv-floor"         aria-hidden="true"></div>
+
+  <!-- ── TV Frame ──────────────────────────────────────────── -->
+  <div class="tv-mask tv-mask-top"    aria-hidden="true"></div>
+  <div class="tv-mask tv-mask-left"   aria-hidden="true"></div>
+  <div class="tv-mask tv-mask-right"  aria-hidden="true"></div>
+  <div class="tv-mask tv-mask-bottom" aria-hidden="true"></div>
+
+  <div class="tv-bezel"       aria-hidden="true"></div>
+  <div class="tv-inner-edge"  aria-hidden="true"></div>
+  <div class="tv-glare"       aria-hidden="true"></div>
+  <div class="tv-led"         aria-hidden="true"></div>
+
+  <div class="tv-stand-neck"  aria-hidden="true"></div>
+  <div class="tv-stand-foot"  aria-hidden="true"></div>
+
+  <!-- ── Custom cursor ────────────────────────────────────── -->
+  <div id="cursor"></div>
+
+  <!-- ── UI Text ──────────────────────────────────────────── -->
+  <div class="ui-top">
+    <div class="series-label">Series 05 / 05</div>
+    <div class="project-title">Water Surface Reflection</div>
+  </div>
+
+  <div class="ui-bottom">
+    <div class="copy">
+      보낸 것들은 돌아온다.<br>
+      다만, 그 사이의 거리만큼 달라져서.
+    </div>
+  </div>
+
+  <div class="hint" id="hint">
+    Hold &amp; release to send<br>
+    <span>Longer hold → stronger wave</span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
